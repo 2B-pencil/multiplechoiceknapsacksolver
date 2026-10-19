@@ -1,6 +1,7 @@
 #include "multiplechoiceknapsacksolver/solution.hpp"
 
 #include "optimizationtools/utils/utils.hpp"
+#include <iomanip>
 
 using namespace multiplechoiceknapsacksolver;
 
