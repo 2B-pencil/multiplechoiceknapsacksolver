@@ -1,6 +1,7 @@
 #pragma once
 
 #include "multiplechoiceknapsacksolver/solution.hpp"
+#include <iomanip>
 
 namespace multiplechoiceknapsacksolver
 {
