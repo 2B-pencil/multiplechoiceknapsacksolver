@@ -3,6 +3,7 @@
 #include "multiplechoiceknapsacksolver/algorithms/milp.hpp"
 #include "multiplechoiceknapsacksolver/algorithms/dyer_zemel.hpp"
 #include "multiplechoiceknapsacksolver/algorithms/dynamic_programming_bellman.hpp"
+#include "multiplechoiceknapsacksolver/algorithms/dynamic_programming_primal_dual.hpp"
 
 #include <boost/program_options.hpp>
 
@@ -72,6 +73,13 @@ Output run(
         read_args(parameters, vm);
         return dynamic_programming_bellman_array_rec(instance, parameters);
 
+    } else if (algorithm == "dynamic-programming-primal-dual") {
+        DynamicProgrammingPrimalDualParameters parameters;
+        read_args(parameters, vm);
+        if (vm.count("maximum-number-of-states"))
+            parameters.maximum_number_of_states = vm["maximum-number-of-states"].as<StateId>();
+        return dynamic_programming_primal_dual(instance, parameters);
+
     } else {
         throw std::invalid_argument(
                 "Unknown algorithm \"" + algorithm + "\".");
@@ -92,6 +100,7 @@ int main(int argc, char *argv[])
         ("seed,s", po::value<Seed>()->default_value(0), "set seed")
         ("time-limit,t", po::value<double>(), "set time limit in seconds")
         ("verbosity-level,v", po::value<int>(), "set verbosity level")
+        ("maximum-number-of-states", po::value<StateId>(), "set the maximum number of states of the primal-dual dynamic programming")
         ("only-write-at-the-end,e", "only write output and certificate files at the end")
         ("log,l", po::value<std::string>(), "set log file")
         ("log-to-stderr", "write log to stderr")
